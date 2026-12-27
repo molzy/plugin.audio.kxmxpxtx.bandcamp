@@ -2,6 +2,7 @@ from __future__ import (absolute_import, division,
                         print_function, unicode_literals)
 
 import json
+import ssl
 import time
 
 from future.standard_library import install_aliases
@@ -16,11 +17,13 @@ from html.parser import HTMLParser
 
 USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.3'
 
+_SSL_CONTEXT = ssl.create_default_context()
+
 def urlopen_ua(url, data=None, content_type=None):
     headers = {'User-Agent': USER_AGENT}
     if content_type is not None:
         headers['Content-Type'] = content_type
-    return urlopen(Request(url, data=data, headers=headers), timeout=15)
+    return urlopen(Request(url, data=data, headers=headers), timeout=15, context=_SSL_CONTEXT)
 
 def req(url, data=None, content_type=None):
     if isinstance(data, dict):
